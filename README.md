@@ -212,7 +212,7 @@ bahwa perangkat sedang menyala.
 
 ### Menyamakan indikator website dengan firmware ESP8266
 
-Firmware `hardware/esp8266_smart_spirometry.ino` mengirim **satu `POST /api/data` per
+Firmware [`esp8266_smart_spirometry.ino`](https://github.com/Ahmaddaff/Smart-Spirometry-Code/blob/main/esp8266_smart_spirometry.ino) mengirim **satu `POST /api/data` per
 tiupan yang sudah selesai**, dengan payload:
 
 ```json
@@ -557,7 +557,7 @@ Contoh keluaran: `variabilitas 20,7% · 2 terbaik 8,6% · tren meningkat · ATS 
 
 ### Spirometri langsung dari firmware
 
-Firmware `hardware/esp8266_smart_spirometry.ino` kini merekam sampel aliran
+Firmware [`esp8266_smart_spirometry.ino`](https://github.com/Ahmaddaff/Smart-Spirometry-Code/blob/main/esp8266_smart_spirometry.ino) kini merekam sampel aliran
 dan volume tiap 200 ms, menangkap volume pada detik ke-1 sebagai FEV1
 (interpolasi linear antar sampel, bukan dibulatkan ke grid 200 ms), lalu
 mengirim FVC, FEV1, rasio FEV1/FVC, durasi, dan kurva dalam satu payload
@@ -643,7 +643,8 @@ arduino-cli lib install "LiquidCrystal I2C@1.1.2"
 
 # Arduino CLI mensyaratkan nama folder = nama file .ino
 mkdir -p sketch/esp8266_smart_spirometry
-cp hardware/esp8266_smart_spirometry.ino sketch/esp8266_smart_spirometry/
+# unduh firmware terbaru dari repo khusus hardware
+curl -L -o sketch/esp8266_smart_spirometry/esp8266_smart_spirometry.ino https://github.com/Ahmaddaff/Smart-Spirometry-Code/blob/main/esp8266_smart_spirometry.ino
 arduino-cli compile --fqbn esp8266:esp8266:nodemcuv2 sketch/esp8266_smart_spirometry
 ```
 
