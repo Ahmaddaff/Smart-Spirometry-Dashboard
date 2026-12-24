@@ -9,21 +9,6 @@ Dashboard web untuk sistem IoT spirometer (ESP8266) dengan **diagnosa otomatis b
 
 ---
 
-## Ringkasan Proyek (5W1H)
-
-| Aspek | Keterangan |
-|---|---|
-| **What (Apa)** | Dashboard web Smart Spirometry versi 2 untuk menerima data tiupan dari spirometer IoT ESP8266 dan menampilkan hasil pengukuran plus diagnosa otomatis berbasis AI. |
-| **Why (Kenapa)** | Versi sebelumnya memakai `patient_id = 1` global dan diagnosa manual; v2 dibuat agar tiap sesi terikat pasien tertentu, hasil langsung muncul tanpa klik, dan interpretasi klinis lebih mudah dibaca lewat zona warna serta laporan PDF. |
-| **Who (Siapa)** | Ahmad Dafanda Abdullah (Web Developer & IoT Engineer, Universitas Amikom Purwokerto) untuk pasien dan tenaga skrining BreatheSync; hasil indikatif, bukan pengganti diagnosis medis. |
-| **When (Kapan)** | Dibuat 16 September 2026 dan aktif dikembangkan hingga Desember 2026. |
-| **Where (Di mana)** | Universitas Amikom Purwokerto; di-deploy di Vercel: https://smart-spirometry-web.vercel.app (juga alias smartspirometry.vercel.app). |
-| **How (Bagaimana / Mekanisme)** | Firmware ESP8266 mengirim `POST /api/data` ke server Express (`server.js`); server memisahkan tiupan berbasis jeda/baseline, menghitung PEF prediksi & zona klinis (hijau ≥80%, kuning 50–79%, merah <50%; prediksi/LLN GLI-2012 bila data klinis diisi), lalu setelah `ATTEMPTS_REQUIRED` (default 3) tiupan menjalankan diagnosa AI di background (dengan fallback aturan klinis jika tanpa API key). Dashboard (`public/index.html`, Tailwind + Chart.js) polling tiap 1,5 detik. Mendukung dua driver DB (`memory` & `mysql` dengan auto-migrasi), akun pasien (hash `scrypt` + salt), heartbeat perangkat ON/OFF, unduh PDF ber-template, tema gelap/terang, dan audit kontras WCAG 2.1 AA. Uji tanpa alat dilakukan di situs terpisah https://breathesync-uji-tiup.vercel.app. |
-
-**Link live:** https://smart-spirometry-web.vercel.app
-
----
-
 ## Fitur Utama
 
 | Fitur | Keterangan |
